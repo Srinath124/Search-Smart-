@@ -1,0 +1,444 @@
+{
+  "generatedAt": "2026-12-11T12:09:32.967Z",
+  "nodeVersion": "v24.18.0",
+  "platform": "win32 (x64)",
+  "prefixesTested": [
+    "a",
+    "ap",
+    "app",
+    "apple",
+    "sam",
+    "samsung",
+    "iph",
+    "dell"
+  ],
+  "datasetSizesTested": [
+    1000,
+    5000,
+    10000,
+    20000,
+    50000
+  ],
+  "complexityNotes": {
+    "trieLookup": "O(P + K) where P is prefix length and K is matching products",
+    "trieBuild": "O(N * L) one-time indexing cost where N is products and L is avg name length",
+    "linearSearch": "O(N * L) worst-case per query scanning and normalizing all N product names",
+    "memoryTradeoff": "Trie allocates per-character nodes (Map) and prefix product ID sets, trading extra RAM for fast prefix lookups"
+  },
+  "primarySummary": {
+    "datasetSize": 10000,
+    "measuredIterationsPerQuery": 50,
+    "warmupIterations": 8,
+    "trieBuildTimeMs": 215.702,
+    "trieTotalNodes": 173068,
+    "estimatedTrieHeapMb": 0,
+    "avgLinearMs": 9.68742,
+    "avgTrieMs": 0.01214,
+    "overallSpeedup": 797.99,
+    "queries": [
+      {
+        "prefix": "a",
+        "matchCount": 1094,
+        "linearAvgMs": 12.02617,
+        "trieAvgMs": 0.02149,
+        "speedup": 559.51
+      },
+      {
+        "prefix": "ap",
+        "matchCount": 423,
+        "linearAvgMs": 12.42041,
+        "trieAvgMs": 0.02804,
+        "speedup": 442.95
+      },
+      {
+        "prefix": "app",
+        "matchCount": 423,
+        "linearAvgMs": 8.76568,
+        "trieAvgMs": 0.00771,
+        "speedup": 1137.51
+      },
+      {
+        "prefix": "apple",
+        "matchCount": 423,
+        "linearAvgMs": 9.51731,
+        "trieAvgMs": 0.00781,
+        "speedup": 1218.61
+      },
+      {
+        "prefix": "sam",
+        "matchCount": 654,
+        "linearAvgMs": 8.78736,
+        "trieAvgMs": 0.0166,
+        "speedup": 529.42
+      },
+      {
+        "prefix": "samsung",
+        "matchCount": 654,
+        "linearAvgMs": 8.71445,
+        "trieAvgMs": 0.01287,
+        "speedup": 677.32
+      },
+      {
+        "prefix": "iph",
+        "matchCount": 0,
+        "linearAvgMs": 8.57889,
+        "trieAvgMs": 0.00012,
+        "speedup": 71490.72
+      },
+      {
+        "prefix": "dell",
+        "matchCount": 177,
+        "linearAvgMs": 8.68907,
+        "trieAvgMs": 0.00248,
+        "speedup": 3498.01
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "datasetSize": 1000,
+      "measuredIterationsPerQuery": 100,
+      "warmupIterations": 15,
+      "trieBuildTimeMs": 31.152,
+      "trieTotalNodes": 26769,
+      "estimatedTrieHeapMb": 0,
+      "avgLinearMs": 0.9937,
+      "avgTrieMs": 0.00261,
+      "overallSpeedup": 380.11,
+      "queries": [
+        {
+          "prefix": "a",
+          "matchCount": 111,
+          "linearAvgMs": 1.14536,
+          "trieAvgMs": 0.01003,
+          "speedup": 114.24
+        },
+        {
+          "prefix": "ap",
+          "matchCount": 40,
+          "linearAvgMs": 1.01715,
+          "trieAvgMs": 0.00242,
+          "speedup": 420.83
+        },
+        {
+          "prefix": "app",
+          "matchCount": 40,
+          "linearAvgMs": 0.83355,
+          "trieAvgMs": 0.00177,
+          "speedup": 469.61
+        },
+        {
+          "prefix": "apple",
+          "matchCount": 40,
+          "linearAvgMs": 0.99094,
+          "trieAvgMs": 0.00089,
+          "speedup": 1115.93
+        },
+        {
+          "prefix": "sam",
+          "matchCount": 71,
+          "linearAvgMs": 0.73094,
+          "trieAvgMs": 0.00211,
+          "speedup": 345.93
+        },
+        {
+          "prefix": "samsung",
+          "matchCount": 71,
+          "linearAvgMs": 0.85252,
+          "trieAvgMs": 0.00163,
+          "speedup": 523.34
+        },
+        {
+          "prefix": "iph",
+          "matchCount": 0,
+          "linearAvgMs": 0.90506,
+          "trieAvgMs": 0.0007,
+          "speedup": 1289.26
+        },
+        {
+          "prefix": "dell",
+          "matchCount": 18,
+          "linearAvgMs": 1.47409,
+          "trieAvgMs": 0.00136,
+          "speedup": 1080.71
+        }
+      ]
+    },
+    {
+      "datasetSize": 5000,
+      "measuredIterationsPerQuery": 100,
+      "warmupIterations": 15,
+      "trieBuildTimeMs": 81.092,
+      "trieTotalNodes": 98916,
+      "estimatedTrieHeapMb": 7.51,
+      "avgLinearMs": 6.17909,
+      "avgTrieMs": 0.00641,
+      "overallSpeedup": 964.71,
+      "queries": [
+        {
+          "prefix": "a",
+          "matchCount": 555,
+          "linearAvgMs": 5.40257,
+          "trieAvgMs": 0.01659,
+          "speedup": 325.75
+        },
+        {
+          "prefix": "ap",
+          "matchCount": 215,
+          "linearAvgMs": 3.5908,
+          "trieAvgMs": 0.0055,
+          "speedup": 653.23
+        },
+        {
+          "prefix": "app",
+          "matchCount": 215,
+          "linearAvgMs": 5.4089,
+          "trieAvgMs": 0.00586,
+          "speedup": 922.71
+        },
+        {
+          "prefix": "apple",
+          "matchCount": 215,
+          "linearAvgMs": 8.23727,
+          "trieAvgMs": 0.00746,
+          "speedup": 1104.04
+        },
+        {
+          "prefix": "sam",
+          "matchCount": 333,
+          "linearAvgMs": 7.85041,
+          "trieAvgMs": 0.00751,
+          "speedup": 1045.33
+        },
+        {
+          "prefix": "samsung",
+          "matchCount": 333,
+          "linearAvgMs": 6.06734,
+          "trieAvgMs": 0.00667,
+          "speedup": 909.24
+        },
+        {
+          "prefix": "iph",
+          "matchCount": 0,
+          "linearAvgMs": 6.92806,
+          "trieAvgMs": 0.00036,
+          "speedup": 19191.29
+        },
+        {
+          "prefix": "dell",
+          "matchCount": 89,
+          "linearAvgMs": 5.94738,
+          "trieAvgMs": 0.00129,
+          "speedup": 4603.24
+        }
+      ]
+    },
+    {
+      "datasetSize": 10000,
+      "measuredIterationsPerQuery": 50,
+      "warmupIterations": 8,
+      "trieBuildTimeMs": 215.702,
+      "trieTotalNodes": 173068,
+      "estimatedTrieHeapMb": 0,
+      "avgLinearMs": 9.68742,
+      "avgTrieMs": 0.01214,
+      "overallSpeedup": 797.99,
+      "queries": [
+        {
+          "prefix": "a",
+          "matchCount": 1094,
+          "linearAvgMs": 12.02617,
+          "trieAvgMs": 0.02149,
+          "speedup": 559.51
+        },
+        {
+          "prefix": "ap",
+          "matchCount": 423,
+          "linearAvgMs": 12.42041,
+          "trieAvgMs": 0.02804,
+          "speedup": 442.95
+        },
+        {
+          "prefix": "app",
+          "matchCount": 423,
+          "linearAvgMs": 8.76568,
+          "trieAvgMs": 0.00771,
+          "speedup": 1137.51
+        },
+        {
+          "prefix": "apple",
+          "matchCount": 423,
+          "linearAvgMs": 9.51731,
+          "trieAvgMs": 0.00781,
+          "speedup": 1218.61
+        },
+        {
+          "prefix": "sam",
+          "matchCount": 654,
+          "linearAvgMs": 8.78736,
+          "trieAvgMs": 0.0166,
+          "speedup": 529.42
+        },
+        {
+          "prefix": "samsung",
+          "matchCount": 654,
+          "linearAvgMs": 8.71445,
+          "trieAvgMs": 0.01287,
+          "speedup": 677.32
+        },
+        {
+          "prefix": "iph",
+          "matchCount": 0,
+          "linearAvgMs": 8.57889,
+          "trieAvgMs": 0.00012,
+          "speedup": 71490.72
+        },
+        {
+          "prefix": "dell",
+          "matchCount": 177,
+          "linearAvgMs": 8.68907,
+          "trieAvgMs": 0.00248,
+          "speedup": 3498.01
+        }
+      ]
+    },
+    {
+      "datasetSize": 20000,
+      "measuredIterationsPerQuery": 50,
+      "warmupIterations": 8,
+      "trieBuildTimeMs": 327.976,
+      "trieTotalNodes": 298179,
+      "estimatedTrieHeapMb": 101.43,
+      "avgLinearMs": 17.07006,
+      "avgTrieMs": 0.02078,
+      "overallSpeedup": 821.51,
+      "queries": [
+        {
+          "prefix": "a",
+          "matchCount": 2194,
+          "linearAvgMs": 14.44506,
+          "trieAvgMs": 0.04062,
+          "speedup": 355.61
+        },
+        {
+          "prefix": "ap",
+          "matchCount": 821,
+          "linearAvgMs": 15.70315,
+          "trieAvgMs": 0.01481,
+          "speedup": 1060.31
+        },
+        {
+          "prefix": "app",
+          "matchCount": 821,
+          "linearAvgMs": 18.82828,
+          "trieAvgMs": 0.01527,
+          "speedup": 1233.35
+        },
+        {
+          "prefix": "apple",
+          "matchCount": 821,
+          "linearAvgMs": 17.46125,
+          "trieAvgMs": 0.01564,
+          "speedup": 1116.45
+        },
+        {
+          "prefix": "sam",
+          "matchCount": 1257,
+          "linearAvgMs": 17.18974,
+          "trieAvgMs": 0.0355,
+          "speedup": 484.25
+        },
+        {
+          "prefix": "samsung",
+          "matchCount": 1257,
+          "linearAvgMs": 17.62141,
+          "trieAvgMs": 0.03247,
+          "speedup": 542.66
+        },
+        {
+          "prefix": "iph",
+          "matchCount": 0,
+          "linearAvgMs": 16.26769,
+          "trieAvgMs": 0.0001,
+          "speedup": 162676.92
+        },
+        {
+          "prefix": "dell",
+          "matchCount": 340,
+          "linearAvgMs": 19.04392,
+          "trieAvgMs": 0.01183,
+          "speedup": 1610.34
+        }
+      ]
+    },
+    {
+      "datasetSize": 50000,
+      "measuredIterationsPerQuery": 25,
+      "warmupIterations": 8,
+      "trieBuildTimeMs": 1687.198,
+      "trieTotalNodes": 605652,
+      "estimatedTrieHeapMb": 67.31,
+      "avgLinearMs": 54.34385,
+      "avgTrieMs": 0.10821,
+      "overallSpeedup": 502.19,
+      "queries": [
+        {
+          "prefix": "a",
+          "matchCount": 5584,
+          "linearAvgMs": 42.51524,
+          "trieAvgMs": 0.19207,
+          "speedup": 221.36
+        },
+        {
+          "prefix": "ap",
+          "matchCount": 2028,
+          "linearAvgMs": 52.81173,
+          "trieAvgMs": 0.09337,
+          "speedup": 565.63
+        },
+        {
+          "prefix": "app",
+          "matchCount": 2028,
+          "linearAvgMs": 48.37262,
+          "trieAvgMs": 0.14082,
+          "speedup": 343.51
+        },
+        {
+          "prefix": "apple",
+          "matchCount": 2028,
+          "linearAvgMs": 57.11465,
+          "trieAvgMs": 0.09352,
+          "speedup": 610.72
+        },
+        {
+          "prefix": "sam",
+          "matchCount": 3155,
+          "linearAvgMs": 65.4049,
+          "trieAvgMs": 0.11736,
+          "speedup": 557.3
+        },
+        {
+          "prefix": "samsung",
+          "matchCount": 3155,
+          "linearAvgMs": 62.47058,
+          "trieAvgMs": 0.19061,
+          "speedup": 327.74
+        },
+        {
+          "prefix": "iph",
+          "matchCount": 0,
+          "linearAvgMs": 61.26021,
+          "trieAvgMs": 0.00011,
+          "speedup": 546966.18
+        },
+        {
+          "prefix": "dell",
+          "matchCount": 914,
+          "linearAvgMs": 44.80083,
+          "trieAvgMs": 0.03786,
+          "speedup": 1183.33
+        }
+      ]
+    }
+  ]
+}

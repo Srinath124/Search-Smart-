@@ -1,0 +1,91 @@
+/**
+ * Factory creating product-browsing route handlers bound to a catalog service.
+ */
+function createProductController(catalog) {
+  function getProducts(req, res) {
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 24));
+    const category = typeof req.query.category === 'string' ? req.query.category.trim() : '';
+    const sort = typeof req.query.sort === 'string' ? req.query.sort.trim() : 'default';
+    const section = typeof req.query.section === 'string' ? req.query.section.trim() : '';
+    const prefix = typeof req.query.prefix === 'string' ? req.query.prefix.trim() : '';
+
+    let filtered = prefix ? catalog.trie.searchPrefix(prefix) : catalog.products;
+
+    if (category && category.toLowerCase() !== 'all') {
+      const targetCat = category.toLowerCase();
+      filtered = filtered.filter((p) => p.category.toLowerCase() === targetCat);
+    }
+
+    if (section === 'featured') {
+      filtered = filtered.slice(0, 12);
+    } else if (section === 'trending') {
+      filtered = filtered.filter((p) => p.rating >= 4.6).slice(0, 12);
+    } else if (section === 'recent') {
+      filtered = filtered.slice(-12).reverse();
+    }
+
+    if (sort !== 'default') {
+      filtered = [...filtered];
+      if (sort === 'price_asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sort === 'price_desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sort === 'rating_desc') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sort === 'discount_desc') {
+        filtered.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+      }
+    }
+
+    const totalItems = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+    const safePage = Math.min(page, totalPages);
+    const startIdx = (safePage - 1) * limit;
+    const items = filtered.slice(startIdx, startIdx + limit);
+
+    res.json({
+      products: items,
+      pagination: {
+        page: safePage,
+        limit,
+        totalItems,
+        totalPages,
+      },
+      filters: {
+        category: category || 'All',
+        sort,
+        prefix,
+      },
+    });
+  }
+
+  function getProductById(req, res) {
+    const id = Number.parseInt(req.params.id, 10);
+    if (Number.isNaN(id)) {
+      return res.status(400).json({ error: 'Invalid product ID' });
+    }
+
+    const product = catalog.productsById.get(id);
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    return res.json({ product });
+  }
+
+  function getCategories(req, res) {
+    res.json({
+      categories: catalog.categories,
+      totalProducts: catalog.products.length,
+    });
+  }
+
+  return {
+    getProducts,
+    getProductById,
+    getCategories,
+  };
+}
+
+module.exports = { createProductController };
