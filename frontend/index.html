@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SearchSmart — Intelligent Trie-Powered E-Commerce</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <!-- Navbar -->
+      <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <a href="#/" data-route="/" class="text-lg font-bold tracking-tight text-slate-900">
+            SmartSearch
+          </a>
+
+          <nav class="flex items-center gap-1 sm:gap-2">
+            <a
+              href="#/"
+              data-route="/"
+              data-nav-link="home"
+              class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors bg-slate-100 text-slate-900"
+            >
+              Search
+            </a>
+            <a
+              href="#/products"
+              data-route="/products"
+              data-nav-link="products"
+              class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            >
+              Products
+            </a>
+            <a
+              href="#/performance"
+              data-route="/performance"
+              data-nav-link="performance"
+              class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            >
+              Benchmark
+            </a>
+
+            <button
+              id="open-cart-btn"
+              type="button"
+              aria-label="Open shopping cart"
+              class="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-sm font-medium text-slate-800 transition-colors"
+            >
+              <svg
+                class="w-4 h-4 text-slate-600"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-9 0a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"
+                />
+              </svg>
+              <span>Cart</span>
+              <span
+                id="nav-cart-count"
+                class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold"
+              >
+                0
+              </span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Shopping Cart Drawer -->
+      <div id="cart-drawer" class="fixed inset-0 z-50 flex justify-end hidden">
+        <div
+          id="cart-backdrop"
+          class="fixed inset-0 bg-slate-900/30"
+          aria-hidden="true"
+        ></div>
+
+        <aside
+          aria-label="Shopping Cart"
+          class="relative w-full max-w-md bg-white h-full shadow-lg border-l border-slate-200 flex flex-col z-10"
+        >
+          <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Your Shopping Cart</h2>
+              <p id="cart-item-count-label" class="text-xs text-slate-500">0 items selected</p>
+            </div>
+            <button
+              id="close-cart-btn"
+              type="button"
+              aria-label="Close cart"
+              class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="cart-body" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+          <div id="cart-footer"></div>
+        </aside>
+      </div>
+
+      <!-- Page Content -->
+      <main id="app-main" class="flex-1"></main>
+
+      <!-- Footer -->
+      <footer class="bg-white border-t border-slate-200 text-slate-500 text-xs py-5 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div>
+            <strong class="text-slate-800">SmartSearch</strong> — Trie &amp; Linear Product Search
+          </div>
+          <div>Frequencies are tracked in memory and reset on backend restart.</div>
+        </div>
+      </footer>
+    </div>
+
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/router.js"></script>
+    <script defer src="js/components/productCard.js"></script>
+    <script defer src="js/components/searchBar.js"></script>
+    <script defer src="js/components/performancePanel.js"></script>
+    <script defer src="js/pages/home.js"></script>
+    <script defer src="js/pages/products.js"></script>
+    <script defer src="js/pages/productDetails.js"></script>
+    <script defer src="js/pages/performance.js"></script>
+    <script defer src="js/main.js"></script>
+  </body>
+</html>
