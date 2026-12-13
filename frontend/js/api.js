@@ -1,13 +1,7 @@
 (function (global) {
   const SS = (global.SearchSmart = global.SearchSmart || {});
 
-  const API_BASE =
-    global.location.protocol === 'file:' ||
-    (global.location.hostname &&
-      global.location.port !== '5000' &&
-      !global.location.pathname.startsWith('/api'))
-      ? 'http://localhost:5000/api'
-      : '/api';
+  const API_BASE = '/api';
 
   async function requestJson(url, options = {}) {
     const response = await fetch(url, options);
