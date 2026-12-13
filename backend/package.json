@@ -1,0 +1,16 @@
+{
+  "name": "searchsmart-backend",
+  "version": "1.0.0",
+  "description": "SearchSmart e-commerce backend with manual Trie and linear prefix search + benchmarking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "generate-data": "node scripts/generateDataset.js",
+    "benchmark": "node benchmark.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
