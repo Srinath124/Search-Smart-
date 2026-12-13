@@ -23,7 +23,7 @@
             </h1>
             <p class="text-sm text-slate-500">
               Search across
-              <span id="home-product-count">110,000</span>
+              <span id="home-product-count">20,000</span>
               products using Trie Search or Linear Search
             </p>
           </div>

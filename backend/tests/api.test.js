@@ -39,7 +39,7 @@ test('GET /api/products supports pagination and category filtering', async () =>
   assert.equal(data.pagination.page, 1);
   assert.equal(data.pagination.limit, 10);
   assert.equal(data.products.length, 10);
-  assert.ok(data.pagination.totalItems >= 50);
+  assert.ok(data.pagination.totalItems >= 10);
   assert.ok(data.products.every((p) => p.category === 'Smartphones'));
 });
 
@@ -50,7 +50,7 @@ test('GET /api/products filters by simple aisle and department', async () => {
   );
   const aisleData = await aisleRes.json();
   assert.equal(aisleRes.status, 200);
-  assert.ok(aisleData.pagination.totalItems > 30000);
+  assert.ok(aisleData.pagination.totalItems > 4000);
   assert.equal(aisleData.filters.aisle, aisleName);
 
   const categoryRes = await fetch(`${baseUrl}/api/categories`);
@@ -69,7 +69,7 @@ test('GET /api/products filters by simple aisle and department', async () => {
   );
   const departmentData = await departmentRes.json();
   assert.equal(departmentRes.status, 200);
-  assert.ok(departmentData.pagination.totalItems > 1000);
+  assert.ok(departmentData.pagination.totalItems > 300);
   assert.equal(departmentData.filters.department, departmentName);
   const departmentCategories = new Set(
     categoryData.categories

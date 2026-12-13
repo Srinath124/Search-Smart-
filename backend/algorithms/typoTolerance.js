@@ -115,21 +115,30 @@ function matchesPrefixWithOneEdit(
 /**
  * Bounded Levenshtein traversal over a Trie root (max edit distance 1).
  * Prunes any branch whose minimum DP row value exceeds `maxDistance`.
- * Because every TrieNode stores all descendant productIds, traversal stops
+ * Because every prefix node stores all descendant product IDs, traversal stops
  * along a branch as soon as a prefix achieves edit distance <= maxDistance.
  *
- * @param {import('./Trie').TrieNode} root
+ * Works against the compact array-backed Trie, using its child and product-ID
+ * iterators instead of per-node Maps and Sets.
+ *
+ * @param {import('./Trie').Trie} trie
  * @param {string} normalizedQuery
  * @param {number} [maxDistance=1]
  * @returns {Set<string|number>} Unique matching product IDs.
  */
 function traverseTrieWithEditDistance(
-  root,
+  trie,
   normalizedQuery,
   maxDistance = MAX_EDIT_DISTANCE
 ) {
   const matchedIds = new Set();
-  if (!root || !normalizedQuery || normalizedQuery.length < MIN_TYPO_QUERY_LENGTH) {
+  if (
+    !trie ||
+    typeof trie.forEachChild !== 'function' ||
+    typeof trie.forEachProductId !== 'function' ||
+    !normalizedQuery ||
+    normalizedQuery.length < MIN_TYPO_QUERY_LENGTH
+  ) {
     return matchedIds;
   }
 
@@ -140,17 +149,17 @@ function traverseTrieWithEditDistance(
   }
 
   function dfs(node, prevRow) {
-    for (const [char, childNode] of node.children.entries()) {
+    trie.forEachChild(node, (charCode, childNode) => {
       const currentRow = new Array(m + 1);
       currentRow[0] = prevRow[0] + 1;
       let minInRow = currentRow[0];
 
       for (let col = 1; col <= m; col += 1) {
-        const cost = normalizedQuery[col - 1] === char ? 0 : 1;
+        const cost = normalizedQuery.charCodeAt(col - 1) === charCode ? 0 : 1;
         const val = Math.min(
-          currentRow[col - 1] + 1,
-          prevRow[col] + 1,
-          prevRow[col - 1] + cost
+          currentRow[col - 1] + 1, // insertion into prefix
+          prevRow[col] + 1, // deletion from prefix
+          prevRow[col - 1] + cost // substitution or match
         );
         currentRow[col] = val;
         if (val < minInRow) {
@@ -159,20 +168,20 @@ function traverseTrieWithEditDistance(
       }
 
       if (currentRow[m] <= maxDistance) {
-        // Every descendant product ID is already included in childNode.productIds
-        for (const productId of childNode.productIds) {
+        // Every descendant product ID is already stored at this prefix node.
+        trie.forEachProductId(childNode, (productId) => {
           matchedIds.add(productId);
-        }
-        continue;
+        });
+        return;
       }
 
       if (minInRow <= maxDistance) {
         dfs(childNode, currentRow);
       }
-    }
+    });
   }
 
-  dfs(root, initialRow);
+  dfs(trie.root, initialRow);
   return matchedIds;
 }
 

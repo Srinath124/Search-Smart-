@@ -4,7 +4,7 @@ An interactive e-commerce search engine built to compare **Trie (Prefix Tree) Se
 
 ## What Makes It Interesting
 
-Most store demos hardcode a handful of items where any search feels fast. SearchSmart runs on a **100k+ product catalog** (spanning electronics, smartphones, laptops, fashion, books, groceries, and home essentials) so you can actually **see and measure** how Linear Search slows down as the catalog grows while Trie Search stays sub-millisecond.
+Most store demos hardcode a handful of items where any search feels fast. SearchSmart runs on a **20,000-product catalog** (1,278 categories across groceries, personal care, health, home, tech, fashion, tools, and pet supplies) so you can actually **see and measure** how Linear Search slows down as the catalog grows while Trie Search stays sub-millisecond.
 
 - **Live Algorithm Switcher**: Flip between **Trie Search** and **Linear Search** right inside the search bar and watch the server execution time change on every keystroke.
 - **Smart Query Matching**: Handles missing spaces (`appleiphone` → *Apple iPhone*), words inside names (`basmati rice`, `running shoes`), and single-character typos (`sumsung` → *Did you mean "Samsung"?*).
@@ -22,14 +22,17 @@ Most store demos hardcode a handful of items where any search feels fast. Search
 - **Typo Tolerance**: When an exact prefix returns no results (for queries of 4+ characters), both engines fall back to a bounded 1-edit distance check so small spelling mistakes still surface the right products.
 
 ### Benchmarking
-The built-in benchmark suite warms up the JavaScript engine, verifies that both algorithms return the exact same matching IDs, and times repeated runs using Node's high-resolution monotonic timer—measuring lookup speed separately from ranking and typo-correction overhead:
+The built-in benchmark suite warms up the JavaScript engine, verifies that both algorithms return the exact same matching IDs, and times repeated runs using Node's high-resolution monotonic timer—measuring lookup speed separately from ranking and typo-correction overhead. The deployed catalog is 20,000 products; the larger rows below come from the offline suite, which generates extra products in memory and never ships them to disk.
 
-| Catalog Size | Linear Search Avg | Trie Search Avg | Speedup |
-| ---: | ---: | ---: | ---: |
-| 1,000 products | 1.02 ms | 0.002 ms | **540× faster** |
-| 10,000 products | 10.45 ms | 0.008 ms | **1,327× faster** |
-| 50,000 products | 51.68 ms | 0.068 ms | **759× faster** |
-| 100,000 products | 105.21 ms | 0.158 ms | **667× faster** |
+| Catalog Size | Linear Search Avg | Trie Search Avg | Trie Index | Speedup |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 products | 1.11 ms | 0.001 ms | 0.7 MB | **746× faster** |
+| 10,000 products | 11.76 ms | 0.003 ms | 5.2 MB | **3,434× faster** |
+| 20,000 products (deployed) | 24.95 ms | 0.008 ms | 9.4 MB | **3,238× faster** |
+| 50,000 products | 63.82 ms | 0.022 ms | 20.0 MB | **2,941× faster** |
+| 100,000 products | 135.61 ms | 0.056 ms | 35.3 MB | **2,402× faster** |
+
+The **Trie Index** column is the exact size of the compact index's typed-array columns, so it does not fluctuate with garbage-collection timing.
 
 You can also trigger a live paired comparison directly on the **Home** or **Benchmark** page at any time.
 
@@ -56,4 +59,5 @@ npm test
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
 - **Backend**: Node.js, Express (serves both the REST API and static frontend)
-- **Catalog Storage**: Gzip-compressed JSON (~3.5 MB on disk, unpacked in memory at startup)
+- **Catalog Storage**: Gzip-compressed JSON (~0.64 MB on disk, unpacked in memory at startup)
+- **Search Index**: Flat typed-array Trie with no per-node Map or Set objects. The index itself is ~9.4 MB for the 20,000-product catalog, and the whole process idles around 30 MB of live heap

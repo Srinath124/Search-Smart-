@@ -124,6 +124,7 @@ function createCatalogService(initialProducts) {
     indexStats: {
       ...trie.getStats(),
       trieBuildTimeMs,
+      trieIndexBytes: trie.getMemoryUsage().bytes,
     },
   };
 }
