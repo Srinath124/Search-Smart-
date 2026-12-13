@@ -191,19 +191,18 @@ function runBenchmarkSuite(options = {}) {
     const warmupRuns = size <= 5000 ? 15 : size <= 50000 ? 8 : 3;
     const measuredRuns = size <= 5000 ? 100 : size <= 20000 ? 50 : size <= 50000 ? 25 : 10;
 
-    // 1. Measure Trie construction time separately from search latency
-    const memBefore = process.memoryUsage().heapUsed;
+    // 1. Measure Trie construction time separately from search latency.
+    // Index memory is read from the typed-array columns after the build, which is
+    // exact and deterministic, unlike heap deltas that depend on GC timing.
     const buildStartNs = process.hrtime.bigint();
     const trie = new Trie();
     trie.buildFromProducts(products);
     const buildElapsedNs = process.hrtime.bigint() - buildStartNs;
-    const memAfter = process.memoryUsage().heapUsed;
 
     const trieBuildTimeMs = Number(buildElapsedNs) / 1e6;
     const trieStats = trie.getStats();
-    const estimatedTrieHeapMb = Number(
-      Math.max(0, (memAfter - memBefore) / (1024 * 1024)).toFixed(2)
-    );
+    const trieMemory = trie.getMemoryUsage();
+    const estimatedTrieHeapMb = Number((trieMemory.bytes / (1024 * 1024)).toFixed(2));
 
     const queryComparisons = [];
     let totalLinearAvgMs = 0;
@@ -324,6 +323,7 @@ function runBenchmarkSuite(options = {}) {
       warmupIterations: warmupRuns,
       trieBuildTimeMs: Number(trieBuildTimeMs.toFixed(3)),
       trieTotalNodes: trieStats.totalNodes,
+      trieIndexBytes: trieMemory.bytes,
       estimatedTrieHeapMb,
       avgLinearMs: Number(avgLinearMs.toFixed(5)),
       avgTrieMs: Number(avgTrieMs.toFixed(5)),
@@ -359,7 +359,7 @@ function runBenchmarkSuite(options = {}) {
       trieBuild: 'O(N * L) one-time indexing cost where N is products and L is avg name length',
       linearSearch: 'O(N * L) worst-case per query scanning and normalizing all N product names',
       memoryTradeoff:
-        'Trie allocates per-character nodes (Map) and prefix product ID sets, trading extra RAM for fast prefix lookups',
+        'Trie stores one flat typed-array edge per character plus each prefix node product IDs, trading bounded extra RAM (no per-node objects) for fast prefix lookups',
     },
     primarySummary: primaryTier,
     datasets: datasetResults,
@@ -384,6 +384,7 @@ function printReportTable(report) {
       Products: d.datasetSize,
       'Trie Build (ms)': d.trieBuildTimeMs,
       'Trie Nodes': d.trieTotalNodes,
+      'Index MB': d.estimatedTrieHeapMb,
       'Avg Linear (ms)': d.avgLinearMs,
       'Avg Trie (ms)': d.avgTrieMs,
       'Ranking Overhead (ms)': d.avgRankingOverheadMs,

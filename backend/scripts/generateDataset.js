@@ -4,6 +4,13 @@ const zlib = require('node:zlib');
 const { normalizeCompact } = require('../algorithms/normalize');
 
 /**
+ * Deployed catalog size. 20,000 keeps every one of the 1,278 categories stocked
+ * (~15 products each) while cutting the parsed heap footprint by about 82%
+ * against the old 110,000-product file. Raise it only when deployment memory allows.
+ */
+const DEFAULT_PRODUCT_COUNT = 20000;
+
+/**
  * Deterministic PRNG (Mulberry32) so dataset generation is 100% reproducible
  * across runs, environments, and benchmark passes.
  */
@@ -1744,10 +1751,10 @@ function buildEssentialsCombos(dept, category, rand) {
  * Deduplicates strictly using `normalizeCompact(name)` so no two products ever
  * collide under search normalization.
  *
- * @param {number} [count=110000]
+ * @param {number} [count=DEFAULT_PRODUCT_COUNT]
  * @returns {Array<object>}
  */
-function generateProducts(count = 110000) {
+function generateProducts(count = DEFAULT_PRODUCT_COUNT) {
   const rand = createRng(20261211);
   const products = [];
   const usedNames = new Set();
@@ -1855,7 +1862,7 @@ function generateProducts(count = 110000) {
 }
 
 function writeDefaultDataset() {
-  const count = Number(process.argv[2]) || 110000;
+  const count = Number(process.argv[2]) || DEFAULT_PRODUCT_COUNT;
   const dataDir = path.join(__dirname, '..', 'data');
   const outputPath = path.join(dataDir, 'products.json.gz');
   const legacyPath = path.join(dataDir, 'products.json');
@@ -1888,5 +1895,6 @@ module.exports = {
   CATALOG_DEPARTMENTS,
   CATEGORY_DEPARTMENTS,
   CATEGORY_AISLES,
+  DEFAULT_PRODUCT_COUNT,
   generateProducts,
 };

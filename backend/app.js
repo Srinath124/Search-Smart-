@@ -23,6 +23,7 @@ function createApp(options = {}) {
       indexedProducts: catalog.indexStats.indexedProducts,
       trieNodes: catalog.indexStats.totalNodes,
       trieBuildTimeMs: catalog.indexStats.trieBuildTimeMs,
+      trieIndexBytes: catalog.indexStats.trieIndexBytes,
     });
   });
 
