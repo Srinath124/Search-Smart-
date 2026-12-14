@@ -64,7 +64,7 @@
                     id="clear-prefix-btn"
                     class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50"
                   >
-                    Clear "${escapeHtml(prefix)}" ×
+                    Clear "${escapeHtml(prefix)}" ├ù
                   </button>
                 `
                 : ''
@@ -337,8 +337,7 @@
                   id="prev-page-btn"
                   ${pagination.page <= 1 ? 'disabled' : ''}
                   class="px-3.5 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-medium text-slate-700 disabled:opacity-40 hover:bg-slate-50"
-                >
-                  ← Previous
+                > <- Previous
                 </button>
                 <span class="px-3 py-1.5 text-xs text-slate-600">
                   Page <strong>${pagination.page}</strong> of ${formatNumber(pagination.totalPages)}
@@ -349,8 +348,7 @@
                   ${pagination.page >= pagination.totalPages ? 'disabled' : ''}
                   class="px-3.5 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-medium text-slate-700 disabled:opacity-40 hover:bg-slate-50"
                 >
-                  Next →
-                </button>
+                  Next -> </button>
               </div>
             `;
             document.getElementById('prev-page-btn')?.addEventListener('click', () => {

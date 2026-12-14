@@ -32,7 +32,7 @@
         ? 'Measuring...'
         : state.liveExecutionTimeMs !== null
           ? `${escapeHtml(state.liveExecutionTimeMs)} ms`
-          : '—';
+          : '--';
 
       let bodyHtml = '';
       if (state.loading) {

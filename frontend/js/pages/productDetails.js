@@ -58,7 +58,7 @@
                 <div class="space-y-3">
                   <div class="flex items-center gap-2 text-xs text-slate-500">
                     <span class="font-medium text-slate-800">${safeBrand}</span>
-                    <span>·</span>
+                    <span>&bull;</span>
                     <span>${safeCategory}</span>
                     <span class="ml-auto font-mono text-slate-400">#${escapeHtml(product.id)}</span>
                   </div>
@@ -67,14 +67,14 @@
 
                   <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
                     <span>Rating: ${product.rating} / 5.0</span>
-                    <span>·</span>
+                    <span>&bull;</span>
                     <span>
                       ${inStock ? `In stock (${product.stock} units)` : 'Out of stock'}
                     </span>
                     ${
                       product.frequency > 0
                         ? `
-                          <span>·</span>
+                          <span>&bull;</span>
                           <span>Search selections: ${product.frequency}</span>
                         `
                         : ''
@@ -108,7 +108,7 @@
                       id="detail-qty-dec"
                       class="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
                     >
-                      −
+                      -
                     </button>
                     <span
                       id="detail-qty-value"
@@ -131,7 +131,7 @@
                     ${!inStock ? 'disabled' : ''}
                     class="flex-1 py-2.5 px-5 rounded-md bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white text-sm font-medium transition-colors"
                   >
-                    Add to Cart — $${(finalPrice * quantity).toFixed(2)}
+                    Add to Cart - $${(finalPrice * quantity).toFixed(2)}
                   </button>
                 </div>
               </div>
@@ -145,7 +145,7 @@
         function syncQtyUi() {
           if (qtyValueEl) qtyValueEl.textContent = String(quantity);
           if (addBtn) {
-            addBtn.textContent = `Add to Cart — $${(finalPrice * quantity).toFixed(2)}`;
+            addBtn.textContent = `Add to Cart - $${(finalPrice * quantity).toFixed(2)}`;
           }
         }
 

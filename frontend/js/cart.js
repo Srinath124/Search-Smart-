@@ -191,7 +191,7 @@
                       aria-label="Decrease quantity of ${safeName}"
                       class="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100"
                     >
-                      −
+                      -
                     </button>
                     <span class="px-2.5 py-1 text-xs font-semibold text-slate-900 bg-slate-50">
                       ${item.quantity}
@@ -234,7 +234,7 @@
               ? `
                 <div class="flex justify-between text-xs text-emerald-700">
                   <span>Discount Savings</span>
-                  <span class="font-semibold">−$${summary.totalSavings.toFixed(2)}</span>
+                  <span class="font-semibold">-$${summary.totalSavings.toFixed(2)}</span>
                 </div>
               `
               : ''
@@ -296,9 +296,7 @@
       } else if (target.id === 'cart-checkout-btn') {
         const { totalPrice } = getSummary();
         global.alert(
-          `Order summary verified for $${totalPrice.toFixed(
-            2
-          )} (Demo checkout — no payment gateway required).`
+          `Order summary verified for $${totalPrice.toFixed(2)} (Demo checkout - no payment gateway required).`
         );
       }
     });

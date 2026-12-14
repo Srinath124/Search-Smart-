@@ -133,7 +133,7 @@
             Algorithm: <strong class="text-slate-900" data-search-algo-label>Trie Search</strong>
           </div>
           <div class="flex items-center gap-3 font-mono" data-search-timing>
-            <span class="text-slate-400">Search execution time: —</span>
+            <span class="text-slate-400">Search execution time: --</span>
           </div>
         </div>
 
@@ -185,7 +185,7 @@
           }
         `;
       } else {
-        timingEl.innerHTML = `<span class="text-slate-400">Search execution time: —</span>`;
+        timingEl.innerHTML = `<span class="text-slate-400">Search execution time: --</span>`;
       }
     }
 
@@ -342,7 +342,7 @@
               <span>View all ${formatNumber(state.totalMatches)} results for "${escapeHtml(
                 trimmedQuery
               )}"</span>
-              <span>Enter →</span>
+              <span>Enter -></span>
             </button>
           `
           : '';

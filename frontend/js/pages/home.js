@@ -60,7 +60,7 @@
               href="#/products"
               class="text-xs font-medium text-slate-700 hover:text-slate-900 hover:underline"
             >
-              View all products →
+              View all products ->
             </a>
           </div>
 

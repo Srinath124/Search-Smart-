@@ -6,7 +6,7 @@
     const safeMax = Math.max(maxScaleMs, linearMs, trieMs, 0.0001);
     const linearPct = Math.min(100, Math.max(2, (linearMs / safeMax) * 100));
     const triePct = Math.min(100, Math.max(1.5, (trieMs / safeMax) * 100));
-    const speedup = trieMs > 0 ? (linearMs / trieMs).toFixed(1) : '—';
+    const speedup = trieMs > 0 ? (linearMs / trieMs).toFixed(1) : '--';
 
     return `
       <div class="space-y-1.5">
@@ -20,7 +20,7 @@
             }
           </div>
           <span class="font-mono text-slate-700 font-medium">
-            ${speedup !== '—' ? `${speedup}x` : '—'}
+            ${speedup !== '--' ? `${speedup}x` : '--'}
           </span>
         </div>
 
@@ -118,7 +118,7 @@
           ),
           metricBoxHtml(
             'Speedup',
-            activeTier.overallSpeedup ? `${activeTier.overallSpeedup}x` : '—'
+            activeTier.overallSpeedup ? `${activeTier.overallSpeedup}x` : '--'
           ),
         ].join('');
       }
@@ -159,11 +159,11 @@
                   ${
                     d.avgRankingOverheadMs !== undefined
                       ? `${escapeHtml(d.avgRankingOverheadMs)} ms`
-                      : '—'
+                      : '--'
                   }
                 </td>
                 <td class="py-2 pl-3 font-mono text-right">
-                  ${d.overallSpeedup ? `${escapeHtml(d.overallSpeedup)}x` : '—'}
+                  ${d.overallSpeedup ? `${escapeHtml(d.overallSpeedup)}x` : '--'}
                 </td>
               </tr>
             `
@@ -214,7 +214,7 @@
                   ${q.rankedTrieAvgMs !== undefined ? escapeHtml(q.rankedTrieAvgMs) : '—'}
                 </td>
                 <td class="py-2 pl-3 font-mono text-right">
-                  ${q.speedup ? `${escapeHtml(q.speedup)}x` : '—'}
+                  ${q.speedup ? `${escapeHtml(q.speedup)}x` : '--'}
                 </td>
               </tr>
             `
@@ -257,7 +257,7 @@
                           <td class="py-2 px-3 font-mono">${escapeHtml(q.linearAvgMs)}</td>
                           <td class="py-2 px-3 font-mono">${escapeHtml(q.trieAvgMs)}</td>
                           <td class="py-2 pl-3 font-mono text-right">
-                            ${q.speedup ? `${escapeHtml(q.speedup)}x` : '—'}
+                            ${q.speedup ? `${escapeHtml(q.speedup)}x` : '--'}
                           </td>
                         </tr>
                       `

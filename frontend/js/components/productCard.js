@@ -33,7 +33,7 @@
 
         <div class="p-3.5 flex flex-col flex-1">
           <div class="text-[11px] text-slate-500">
-            ${safeBrand} · ${safeCategory}
+            ${safeBrand} &bull; ${safeCategory}
           </div>
 
           <a

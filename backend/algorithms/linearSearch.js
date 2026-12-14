@@ -60,7 +60,7 @@ function linearIndexedPrefixSearch(products, prefix, restrictMultiWord) {
 
   const queryTokens = tokenize(prefix);
   const fullNameMatches = [];
-  const matches = [];
+  const tokenMatches = [];
 
   for (let i = 0; i < products.length; i += 1) {
     const product = products[i];
@@ -71,7 +71,6 @@ function linearIndexedPrefixSearch(products, prefix, restrictMultiWord) {
     const normalizedName = normalizeText(product.name);
     if (normalizedName.startsWith(normalizedPrefix)) {
       fullNameMatches.push(product);
-      matches.push(product);
       continue;
     }
 
@@ -86,15 +85,25 @@ function linearIndexedPrefixSearch(products, prefix, restrictMultiWord) {
         : queryTokens.every((token) => words.some((word) => word.startsWith(token)));
 
     if (wordMatched) {
-      matches.push(product);
+      tokenMatches.push(product);
     }
   }
 
   // If the query already matches the start of some names, keep that focused
-  // result set instead of widening it to every product containing the words.
-  return restrictMultiWord && fullNameMatches.length > 0 && queryTokens.length > 1
-    ? fullNameMatches
-    : matches;
+  // result set for multi-word queries (mirrors Trie.searchPrefixWithMeta).
+  if (fullNameMatches.length > 0 && queryTokens.length > 1) {
+    return fullNameMatches;
+  }
+  if (fullNameMatches.length > 0) {
+    // Single-token case: include full-name and token matches, no duplicates.
+    const seen = new Set(fullNameMatches.map((p) => p.id));
+    const merged = fullNameMatches.slice();
+    for (const p of tokenMatches) {
+      if (!seen.has(p.id)) merged.push(p);
+    }
+    return merged;
+  }
+  return tokenMatches;
 }
 
 /**
